@@ -13,9 +13,26 @@ Site estático de afiliação para o público dos Estados Unidos. Todo o conteú
 
 Na raiz do repositório, execute `python3 -m http.server 3000 --directory public` e acesse `http://localhost:3000/`. O servidor do Python serve os arquivos locais. O Cloudflare Pages aplica os cabeçalhos de `public/_headers` e serve `public/404.html` em produção.
 
-## Cloudflare Pages
+## Cloudflare Pages — prévia de revisão
 
-1. Revise os links oficiais, as imagens e a política de privacidade conforme as práticas que serão usadas em produção.
-2. Quando o domínio for definido, execute `python3 tools/configure-domain.py https://SEU-DOMINIO`. O comando atualiza os URLs canônicos, os metadados Open Graph, o sitemap e o robots.txt. Execute novamente ao acrescentar páginas ou mudar de domínio. O site já inclui a imagem de compartilhamento.
-3. Após aprovar a publicação, use a opção de upload direto do Cloudflare Pages com o conteúdo de `public/`. Para integração Git, selecione **None** como framework, deixe o comando de build vazio e use `public` como diretório de saída. Habilite a implantação automática somente quando desejar.
-4. Para divulgação, use as URLs finais dos produtos ou artigos como destino no Pinterest e no TikTok. Envie o sitemap ao Google Search Console após verificar o domínio. A versão entregue não contém pixels, tags de anúncios ou rastreamento.
+No plano gratuito, conecte o repositório `barbaradosanjosmcampos/eleva-wellness` usando a integração Git do Pages. Configure:
+
+| Campo | Valor |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | `None` |
+| Root directory | vazio (raiz do repositório) |
+| Build command | vazio |
+| Build output directory | `public` |
+| Environment variables | nenhuma |
+
+Em **Settings → Builds & deployments → Configure Production deployments**, desative **Enable automatic production deployments**. Em **Configure Preview deployments**, escolha **Custom branches** e inclua `preview/cloudflare-pages`. Mantenha o PR sem merge e use o endereço identificado como **Preview** em **Deployments**. Se a criação inicial do projeto tentar compilar `main` antes de permitir configurar essas opções, essa branch ainda não contém o diretório `public`. O primeiro deploy da versão de revisão deve partir da branch de prévia.
+
+A Cloudflare deve devolver `X-Robots-Tag: noindex` para as rotas da prévia. Cada página HTML também contém a meta tag `robots` com `noindex`. O `robots.txt` permite o rastreamento para que os buscadores possam ler essa diretiva. Após o deploy de teste, verifique o cabeçalho com `curl -I https://ENDERECO-DA-PREVIA/`. O `noindex` impede a indexação por mecanismos que respeitam a diretiva, mas não restringe quem pode abrir a URL.
+
+## Após a aprovação final
+
+1. Revise os links oficiais, as imagens e a política de privacidade conforme as práticas de produção.
+2. Configure o domínio com `python3 tools/configure-domain.py https://SEU-DOMINIO`. O comando gera sitemap, URLs canônicas e metadados de compartilhamento.
+3. Na versão aprovada para produção, retire `X-Robots-Tag: noindex` de `public/_headers` e a meta tag de cada página indexável. Preserve a meta tag da página 404 e mantenha as prévias fora do índice.
+4. Após a autorização de publicação, use as URLs finais dos produtos ou artigos no Pinterest e no TikTok e envie o sitemap ao Google Search Console. A versão entregue não contém pixels ou tags de anúncios.
