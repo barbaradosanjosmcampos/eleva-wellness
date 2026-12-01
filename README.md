@@ -9,6 +9,8 @@ Site estático de afiliação para o público dos Estados Unidos. Todo o conteú
 - As três imagens de produto em `public/assets/products/` foram fornecidas para o site e estão no formato WebP original. A página inicial e as páginas individuais usam os mesmos arquivos.
 - Para acrescentar um artigo, crie `public/blog/nome-do-artigo/index.html`, use o artigo existente como modelo, atualize o título, a descrição e os metadados de compartilhamento e inclua o link no índice do blog.
 
+- A [fotografia de lifestyle](https://www.pexels.com/photo/anonymous-couple-walking-along-pond-in-park-9710827/) é servida pelo CDN oficial sob a [licença Pexels](https://www.pexels.com/license/). O banner reserva o espaço da foto e mantém o conteúdo legível se o CDN estiver indisponível.
+
 ## Verificação local
 
 Na raiz do repositório, execute `python3 -m http.server 3000 --directory public` e acesse `http://localhost:3000/`. O servidor do Python serve os arquivos locais. O Cloudflare Pages aplica os cabeçalhos de `public/_headers` e serve `public/404.html` em produção.
