@@ -6,7 +6,7 @@ Site estático de afiliação para o público dos Estados Unidos. Todo o conteú
 
 - `public/` contém todo o site, incluindo a página inicial, os suplementos em `supplements/`, o blog em `blog/` e as páginas institucionais.
 - `public/assets/affiliate-config.js` centraliza as três URLs de afiliada. Substitua cada `AFFILIATE_URL_PENDING` pela URL HTTPS de afiliada fornecida pelo fornecedor oficial. Cada botão correspondente será ativado automaticamente e marcado com `rel="sponsored"`.
-- Para completar a direção visual, envie os três arquivos oficiais de embalagem frontal (PNG, WebP ou JPEG) e uma foto editorial horizontal aprovada, com os três produtos sob luz natural e os rótulos legíveis. Use os materiais autorizados no portal do fornecedor. A prévia atual usa uma composição tipográfica e cards sem imagens de produto.
+- As três imagens de produto em `public/assets/products/` foram fornecidas para o site e estão no formato WebP original. A página inicial e as páginas individuais usam os mesmos arquivos.
 - Para acrescentar um artigo, crie `public/blog/nome-do-artigo/index.html`, use o artigo existente como modelo, atualize o título, a descrição e os metadados de compartilhamento e inclua o link no índice do blog.
 
 ## Verificação local
