@@ -9,7 +9,7 @@ Site estático de afiliação para o público dos Estados Unidos. Todo o conteú
 - As três imagens de produto em `public/assets/products/` foram fornecidas para o site e estão no formato WebP original. A página inicial e as páginas individuais usam os mesmos arquivos.
 - Para acrescentar um artigo, crie `public/blog/nome-do-artigo/index.html`, use o artigo existente como modelo, atualize o título, a descrição e os metadados de compartilhamento e inclua o link no índice do blog.
 
-- A página inicial usa o arquivo aprovado `public/assets/banner-aprovado.png`. O título, o slogan e o acesso à seção de suplementos também estão disponíveis para tecnologias assistivas.
+- A página inicial usa os arquivos aprovados `public/assets/banner-mulher.webp` e `public/assets/vitrine-suplementos.png`. O título, o slogan e o acesso à seção de suplementos também estão disponíveis para tecnologias assistivas.
 
 ## Verificação local
 
