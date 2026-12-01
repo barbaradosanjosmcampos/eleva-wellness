@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://eleva-wellness.pages.dev/sitemap.xml
